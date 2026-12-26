@@ -1,0 +1,56 @@
+# Pinned model, engine, and runtime defaults for Ling-3.3-flash FITQ 2.0 2.5 bpw (fq2p5) + Official DSpark on 1x Apple M5 Ultra 512 GB.
+
+[model]
+repo = "BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw"
+revision = "82d36bfa6711343debc5cc8e326954f05d8c3560"
+base_model = "inclusionAI/Ling-3.3-flash"
+base_revision = "dc830a57e4d00d675978946b7a48f33115a6af6c"
+drafter_repo = "inclusionAI/Ling-3.3-flash-dspark"
+drafter_revision = "5f452e1905d30e78829b2fb0b3bdd9ad461c80db"
+drafter_config_revision = "209b980dcb8f"
+format = "fitq2"
+bits = 2.5
+size_gib = 178.01
+backbone_format = "verbatim official FP8 E4M3 block-128 (dequantized to BF16 at load via TF_LING_BACKBONE=bf16 on Metal) + lossless BF16 embeddings, lm_head, and Qwen3-MoE-ViT vision tower"
+license = "MIT"
+
+[engine]
+repo = "https://github.com/cantkow/TensorFold.git"
+branch = "pr/ling33-metal-quant"
+commit = "9815e603dd"
+measured_commit = "7ce16ac88c"
+pr = "https://github.com/ashhart/TensorFold/pull/12052"
+stacked_on = "https://github.com/ashhart/TensorFold/pull/11922"
+minimum_zig_version = "0.17.0"
+build_cmd = "zig build native -Doptimize=ReleaseFast"
+binary = "tensorfold-native"
+backend = "Metal 4 NAX (Apple Silicon)"
+
+[hardware]
+machine = "1x Apple M5 Ultra (512 GB unified), macOS"
+load_time_s = 46.6
+vision_tower_gib = 1.77
+host = "0.0.0.0"
+port = 8888
+
+[serve]
+context = 1048576
+parallel = 1
+backbone = "bf16"
+drafts = true
+vision = true
+thinking = true
+structured = true
+tools = true
+prompt_cache = true
+
+[links]
+dossier = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-m5-ultra-512/20261226-111450-logic/"
+target = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-m5-ultra-512/"
+logic = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dspark-m5-ultra-512/"
+huggingface = "https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw"
+github = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-m5-ultra"
+sibling_2x_dgx_sparks = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-2x-dgx-sparks"
+sibling_other_quant = "https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-m5-ultra"
+official_lossless_report = "https://recipes.c21r.com/target/ling-33-flash-fp8-2x-m5-ultra-rdma/"
+official_lossless_dspark_report = "https://recipes.c21r.com/target/ling-33-flash-fp8-dspark-2x-m5-ultra-rdma/"

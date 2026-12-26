@@ -1,0 +1,9 @@
+# Copy to targets/ling-33-flash-fitq2-2p5bpw-dspark-m5-ultra-512.local.toml (git-ignored) and fill in your machine paths.
+[vars]
+harness_dir = "/path/to/recipe-harness"
+mac = "mac-host"
+mac_host = "10.0.0.10"
+engine_src = "/path/to/TensorFold"
+remote_bin = "/path/to/bin/tensorfold-native"
+log_file = "/path/to/tensorfold-ling33-fitq2-2p5bpw/server.log"
+port = "8888"
