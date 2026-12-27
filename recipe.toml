@@ -17,7 +17,7 @@ license = "MIT"
 [engine]
 repo = "https://github.com/cantkow/TensorFold.git"
 branch = "pr/ling33-metal-quant"
-commit = "10c88aa6d4"
+commit = "d7d8d150de"
 measured_commit = "7ce16ac88c"
 pr = "https://github.com/ashhart/TensorFold/pull/12052"
 stacked_on = "https://github.com/ashhart/TensorFold/pull/11922"
