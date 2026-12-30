@@ -14,6 +14,19 @@ size_gib = 178.01
 backbone_format = "verbatim official FP8 E4M3 block-128 (dequantized to BF16 at load via TF_LING_BACKBONE=bf16 on Metal) + lossless BF16 embeddings, lm_head, and Qwen3-MoE-ViT vision tower"
 license = "MIT"
 
+[model_dense4bpw]
+repo = "BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw"
+revision = "de9b009509b873cd9b6adf829a2f2c4d599c4897"
+format = "fitq2"
+routed_bits = 2.5
+dense_bits = 4.0
+size_gib = 171.82
+load_time_s = 124.0
+backbone_format = "FITQ 2.0 4.0 bpw fq4 (579 dense/attention/shared projections) + 42 plain8 kv_a/b_proj + lossless BF16 router, w_kc/w_vc, BailingCSAIndexer, embeddings, lm_head, and Qwen3-MoE-ViT vision tower"
+engine_branch = "feat/ling33-dense4-metal"
+engine_commit = "5a3a6d9488"
+measured_commit = "5a3a6d9488"
+
 [engine]
 repo = "https://github.com/cantkow/TensorFold.git"
 branch = "pr/ling33-metal-quant"
@@ -48,7 +61,11 @@ prompt_cache = true
 dossier = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-m5-ultra-512/20261226-111450-logic/"
 target = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dspark-m5-ultra-512/"
 logic = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dspark-m5-ultra-512/"
+dossier_dense4bpw = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-m5-ultra-512/20261230-135047-logic/"
+target_dense4bpw = "https://recipes.c21r.com/target/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-m5-ultra-512/"
+logic_dense4bpw = "https://recipes.c21r.com/logic/ling-33-flash-fitq2-2p5bpw-dense4bpw-dspark-m5-ultra-512/"
 huggingface = "https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw"
+huggingface_dense4bpw = "https://huggingface.co/BobClawblaw/Ling-3.3-flash-FITQ2-2.5bpw-dense4bpw"
 github = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-m5-ultra"
 sibling_2x_dgx_sparks = "https://github.com/cantkow/ling-33-flash-fitq2-2p5bpw-2x-dgx-sparks"
 sibling_other_quant = "https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-m5-ultra"
